@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05070d">
+<title>NEON STUDIO | Ideas que brillan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05070d;--panel:#0c1220;--panel2:#101c30;--blue:#168bff;--cyan:#61d5ff;--white:#f5f9ff;--muted:#a2b0c4;--border:rgba(97,213,255,.17);--shadow:0 15px 45px rgba(0,0,0,.35)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--white);font-family:Poppins,sans-serif;overflow-x:hidden}
+body.light{--bg:#eef5ff;--panel:#fff;--panel2:#e1edfc;--white:#101a2b;--muted:#53647a;--border:rgba(22,139,255,.2)}
+a{text-decoration:none;color:inherit}button{font-family:inherit;cursor:pointer}img{max-width:100%;display:block}
+.container{width:min(1150px,90%);margin:auto}section{padding:100px 0}
+.section-title{text-align:center;margin-bottom:55px}.section-title span{color:var(--cyan);font-size:12px;letter-spacing:4px;font-weight:700}
+.section-title h2{font-family:Orbitron,sans-serif;font-size:clamp(25px,4vw,38px);margin:12px 0}
+.section-title p{color:var(--muted);max-width:650px;margin:auto;font-size:14px}
+.gradient{background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 23px;border-radius:9px;border:1px solid var(--blue);background:linear-gradient(100deg,#0878ec,#19b9f5);color:white;font-weight:600;font-size:13px;transition:.3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px #168bff55}.btn-outline{background:transparent;color:var(--cyan)}.btn-small{padding:10px 15px;font-size:12px}
+.tag{display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:30px;color:var(--cyan);font-size:11px}
+.background-glow{position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(circle at 10% 15%,#0878ec20,transparent 30%),radial-gradient(circle at 90% 70%,#00c8ff13,transparent 30%)}
+.grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.13;background-image:linear-gradient(#168bff20 1px,transparent 1px),linear-gradient(90deg,#168bff20 1px,transparent 1px);background-size:55px 55px}
+header{position:fixed;top:0;left:0;width:100%;z-index:100;background:rgba(5,7,13,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+body.light header{background:rgba(255,255,255,.9)}
+.navbar{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:Orbitron,sans-serif;font-weight:800;font-size:19px;letter-spacing:2px}.logo span{color:var(--cyan)}
+.nav-links{display:flex;gap:22px;align-items:center}.nav-links a{font-size:11px;color:var(--muted);transition:.2s}.nav-links a:hover{color:var(--cyan)}
+.menu-btn{display:none;background:none;border:0;color:var(--white);font-size:27px}
+.header-actions{display:flex;gap:10px;align-items:center}.icon-btn{background:var(--panel);border:1px solid var(--border);color:var(--cyan);width:37px;height:37px;border-radius:9px}
+.mobile-menu{display:none;padding:15px 5%;background:var(--panel);border-top:1px solid var(--border)}.mobile-menu a{display:block;padding:10px;color:var(--muted);font-size:13px}
+.hero{min-height:100vh;display:flex;align-items:center;padding:130px 0 70px}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:45px}
+.hero h1{font-family:Orbitron,sans-serif;font-size:clamp(35px,6vw,65px);line-height:1.2;margin:23px 0}
+.hero p{color:var(--muted);font-size:15px;line-height:1.9;max-width:540px}.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-image{position:relative;border:1px solid var(--border);border-radius:25px;padding:13px;background:linear-gradient(145deg,#168bff25,#61d5ff08);box-shadow:0 0 65px #168bff20}
+.hero-image img{width:100%;height:390px;object-fit:cover;border-radius:16px}
+.hero-floating{position:absolute;bottom:30px;left:-25px;padding:15px 20px;background:var(--panel);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);font-size:12px}
+.hero-floating strong{color:var(--cyan);display:block;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:65px}
+.stat{padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:13px;text-align:center}.stat strong{font-family:Orbitron;color:var(--cyan);font-size:23px}.stat p{font-size:11px;color:var(--muted);margin-top:5px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about-image img{width:100%;height:380px;object-fit:cover;border-radius:20px;border:1px solid var(--border)}
+.about-text h3{font-family:Orbitron;font-size:25px;margin-bottom:20px}.about-text p{color:var(--muted);font-size:14px;line-height:1.9;margin-bottom:16px}
+.check-list{list-style:none;margin:20px 0}.check-list li{margin:12px 0;font-size:13px}.check-list li::before{content:"✓";color:var(--cyan);font-weight:bold;margin-right:10px}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.service-card{background:var(--panel);border:1px solid var(--border);border-radius:17px;overflow:hidden;transition:.35s;display:flex;flex-direction:column}
+.service-card:hover{transform:translateY(-8px);border-color:var(--blue);box-shadow:0 15px 40px #168bff18}
+.service-image{height:190px;position:relative;overflow:hidden}.service-image img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.service-card:hover .service-image img{transform:scale(1.07)}
+.service-number{position:absolute;top:13px;left:13px;background:#06111ddd;color:var(--cyan);padding:7px 11px;border-radius:7px;font-family:Orbitron;font-size:12px}
+.service-content{padding:22px;display:flex;flex-direction:column;flex:1}.service-content h3{font-family:Orbitron;font-size:17px;margin-bottom:12px}
+.service-content p{font-size:12px;color:var(--muted);line-height:1.85;margin-bottom:15px}.service-content h4{font-size:12px;color:var(--cyan);margin-bottom:9px}
+.service-content ul{list-style:none;margin-bottom:20px}.service-content li{font-size:11px;color:var(--muted);margin:8px 0}.service-content li::before{content:"▹";color:var(--cyan);margin-right:8px}
+.service-content .btn{margin-top:auto;width:100%}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{padding:25px;background:var(--panel);border:1px solid var(--border);border-radius:14px}
+.feature-icon{font-size:27px;margin-bottom:14px}.feature h3{font-size:15px;margin-bottom:9px}.feature p{font-size:12px;line-height:1.8;color:var(--muted)}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.process{padding:23px 17px;background:var(--panel);border:1px solid var(--border);border-radius:13px}
+.process b{font-family:Orbitron;color:var(--cyan);font-size:25px}.process h3{font-size:14px;margin:13px 0 8px}.process p{font-size:11px;color:var(--muted);line-height:1.8}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.filter-btn{padding:9px 17px;border-radius:30px;border:1px solid var(--border);background:var(--panel);color:var(--muted);font-size:11px}
+.filter-btn.active,.filter-btn:hover{background:var(--blue);color:white}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.portfolio-item{border-radius:15px;overflow:hidden;border:1px solid var(--border);background:var(--panel)}
+.portfolio-item img{width:100%;height:210px;object-fit:cover}.portfolio-info{padding:17px}.portfolio-info h3{font-size:14px}.portfolio-info p{font-size:11px;color:var(--muted);margin-top:6px}.portfolio-item.hide{display:none}
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.plan{padding:28px 22px;background:var(--panel);border:1px solid var(--border);border-radius:16px}
+.plan.featured{border-color:var(--blue);box-shadow:0 0 30px #168bff19}
+.plan h3{font-family:Orbitron;font-size:17px}.plan .plan-desc{color:var(--muted);font-size:12px;margin:12px 0 20px;line-height:1.7}
+.plan ul{list-style:none;margin:20px 0}.plan li{font-size:12px;color:var(--muted);margin:12px 0}.plan li::before{content:"✓";color:var(--cyan);margin-right:9px}
+.plan .btn{width:100%}.plan-price{font-family:Orbitron,sans-serif;font-size:30px;font-weight:800;color:var(--cyan);margin:15px 0 4px}.plan-price small{font-family:inherit;font-size:11px;color:var(--muted)}.plan-note{text-align:center;color:var(--muted);font-size:11px;margin-top:22px}
+.faq-list{max-width:800px;margin:auto}.faq-item{border-bottom:1px solid var(--border);padding:18px 5px}
+.faq-question{display:flex;justify-content:space-between;gap:15px;cursor:pointer;font-size:13px;font-weight:600}.faq-question span{color:var(--cyan);font-size:18px}
+.faq-answer{display:none;color:var(--muted);font-size:12px;line-height:1.8;padding-top:13px}.faq-item.open .faq-answer{display:block}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px}
+.contact-info,.contact-box{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:27px}
+.contact-info h3,.contact-box h3{font-family:Orbitron;font-size:18px;margin-bottom:17px}
+.contact-info p{font-size:12px;color:var(--muted);line-height:1.9}.contact-detail{margin-top:22px}
+.contact-detail div{padding:12px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted)}.contact-detail strong{color:var(--cyan)}
+.contact-box label{display:block;font-size:11px;color:var(--muted);margin:14px 0 7px}
+.contact-box input,.contact-box select,.contact-box textarea{width:100%;padding:12px;background:var(--bg);color:var(--white);border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:12px;outline:none}
+.contact-box textarea{min-height:110px;resize:vertical}.contact-box input:focus,.contact-box textarea:focus,.contact-box select:focus{border-color:var(--blue)}
+.contact-box button{width:100%;margin-top:18px}.form-note{font-size:10px;color:var(--muted);margin-top:12px;line-height:1.6}
+.cta{padding:55px 25px;text-align:center;border:1px solid var(--border);border-radius:20px;background:linear-gradient(120deg,#0878ec20,#00d4ff0c)}
+.cta h2{font-family:Orbitron;font-size:clamp(22px,4vw,34px);margin-bottom:15px}.cta p{font-size:13px;color:var(--muted);margin-bottom:25px}
+footer{border-top:1px solid var(--border);padding:35px 0}
+.footer-content{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+footer p{font-size:11px;color:var(--muted)}.footer-links{display:flex;gap:16px;flex-wrap:wrap}.footer-links a{font-size:11px;color:var(--muted)}.footer-links a:hover{color:var(--cyan)}
+.settings-panel{position:fixed;right:-340px;top:0;width:320px;height:100vh;background:var(--panel);border-left:1px solid var(--border);z-index:300;padding:25px;transition:.3s;overflow:auto}
+.settings-panel.active{right:0}.settings-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.settings-head h3{font-family:Orbitron;font-size:16px}.close-btn{background:none;border:0;color:var(--cyan);font-size:25px}
+.setting{padding:15px 0;border-bottom:1px solid var(--border)}.setting label{display:block;font-size:12px;margin-bottom:10px}
+.setting select,.setting input{width:100%;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:7px;color:var(--white)}
+.setting p{font-size:10px;color:var(--muted);line-height:1.7}
+.overlay{position:fixed;inset:0;background:#0009;z-index:250;display:none}.overlay.active{display:block}
+.assistant-button{position:fixed;right:22px;bottom:22px;z-index:150;width:58px;height:58px;border-radius:50%;border:1px solid var(--cyan);background:linear-gradient(130deg,#0878ec,#00c8ff);color:white;font-size:24px;box-shadow:0 0 25px #168bff55}
+.chatbox{position:fixed;right:22px;bottom:92px;width:min(330px,calc(100% - 44px));background:var(--panel);border:1px solid var(--border);border-radius:15px;z-index:150;overflow:hidden;display:none;box-shadow:var(--shadow)}
+.chatbox.active{display:block}.chat-header{padding:15px;background:linear-gradient(100deg,#0878ec,#00bce9);color:white;font-size:13px;font-weight:700}
+.chat-messages{height:250px;overflow:auto;padding:14px}.message{font-size:11px;padding:10px 12px;border-radius:10px;margin-bottom:10px;line-height:1.6;max-width:90%}
+.bot{background:var(--panel2);color:var(--white)}.user{background:#0878ec;color:white;margin-left:auto}
+.chat-input{display:flex;border-top:1px solid var(--border)}.chat-input input{flex:1;min-width:0;background:transparent;border:0;padding:13px;color:var(--white);outline:none;font-size:11px}
+.chat-input button{background:var(--blue);border:0;color:white;padding:0 15px}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}.reveal.visible{opacity:1;transform:translateY(0)}
+.reduce-motion *{animation:none!important;transition:none!important;scroll-behavior:auto!important}body.large-text{font-size:110%}
+@media(max-width:950px){.nav-links{display:none}.menu-btn{display:block}.mobile-menu.show{display:block}.hero-grid,.about-grid{grid-template-columns:1fr}.hero-image{max-width:650px;margin:auto}.services-grid,.portfolio-grid{grid-template-columns:repeat(2,1fr)}.features-grid{grid-template-columns:repeat(2,1fr)}.process-grid{grid-template-columns:repeat(2,1fr)}.plans-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){section{padding:75px 0}.hero{padding-top:120px}.hero-image img{height:270px}.hero-floating{left:8px}.stats{gap:8px}.stat{padding:13px 7px}.stat strong{font-size:17px}.stat p{font-size:9px}.services-grid,.portfolio-grid,.features-grid,.process-grid,.plans-grid{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}.section-title{margin-bottom:35px}.header-actions .btn{display:none}.settings-panel{width:min(320px,90%)}}
+
+/* Navegación tipo aplicación móvil */
+body{padding-bottom:86px}header .navbar{height:66px}.bottom-nav{position:fixed;z-index:150;bottom:0;left:0;width:100%;display:grid;grid-template-columns:repeat(5,1fr);padding:9px 4px calc(9px + env(safe-area-inset-bottom));background:rgba(8,12,22,.97);border-top:1px solid var(--border);backdrop-filter:blur(18px)}body.light .bottom-nav{background:rgba(255,255,255,.97)}.bottom-nav button{border:0;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:600}.bottom-nav button span{font-size:23px;line-height:1.2;color:var(--cyan)}.bottom-nav button.active{color:var(--cyan)}.bottom-nav button.active span{color:var(--blue)}.app-screen{display:none;min-height:calc(100vh - 145px);padding:115px 0 45px}.app-screen.active{display:block}.empty-state,.ai-panel{max-width:700px;margin:auto;text-align:center;padding:38px 24px;background:var(--panel);border:1px solid var(--border);border-radius:20px}.empty-icon{font-size:55px;color:var(--cyan);margin-bottom:15px}.empty-state h3,.ai-panel h3{font-family:Orbitron;margin-bottom:12px}.empty-state p,.ai-panel>p{color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:22px}.template-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.template-card{padding:14px;background:var(--panel);border:1px solid var(--border);border-radius:15px}.template-card h3{font-size:14px;margin:13px 0 5px}.template-card p{font-size:11px;color:var(--muted);margin-bottom:13px}.template-art{height:190px;border-radius:10px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;color:white;overflow:hidden}.template-art small,.template-art span{font-size:9px;letter-spacing:2px}.template-art b{font-family:Orbitron;font-size:27px;line-height:1.15}.art-post{background:linear-gradient(135deg,#142b68,#168bff,#61d5ff)}.art-story{background:linear-gradient(160deg,#17152c,#7439c6,#f05baf)}.art-flyer{background:linear-gradient(135deg,#f05b34,#e7a43a,#38234e)}.art-invite{background:linear-gradient(135deg,#7a315d,#d58caa,#3b2448)}.art-cover{background:linear-gradient(135deg,#071b2a,#087f91,#132c55)}.art-banner{background:linear-gradient(135deg,#1c2335,#5367c8,#b15acb)}.ai-orb{width:74px;height:74px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-size:36px;color:white;background:linear-gradient(135deg,#168bff,#9b4dff);box-shadow:0 0 40px #168bff55}.ai-prompts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px 0}.ai-chat{max-width:560px;margin:20px auto 0;text-align:left;background:var(--bg);border:1px solid var(--border);border-radius:13px;overflow:hidden}.ai-chat .chat-messages{height:220px}.profile-card,.upgrade-card{display:flex;align-items:center;gap:15px;padding:18px;background:var(--panel);border:1px solid var(--border);border-radius:15px;margin-bottom:18px}.profile-avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#168bff,#61d5ff);font-size:24px;font-weight:700;color:#fff}.profile-card p,.upgrade-card p{font-size:11px;color:var(--muted);margin-top:4px}.profile-arrow{margin-left:auto;font-size:22px}.upgrade-card{display:block;padding:22px;background:linear-gradient(110deg,#26135b,#5925a8);color:white}.upgrade-card p{color:#e4d9ff;margin:8px 0 15px}.upgrade-btn{width:100%;border:0;border-radius:10px;padding:12px;background:linear-gradient(90deg,#a43cff,#743bff);color:#fff;font-weight:700}.more-list{background:var(--panel);border:1px solid var(--border);border-radius:15px;overflow:hidden;margin:18px 0}.more-list button{width:100%;display:flex;align-items:center;gap:15px;padding:17px 18px;background:transparent;border:0;border-bottom:1px solid var(--border);color:var(--white);text-align:left;font:inherit}.more-list button:last-child{border-bottom:0}.more-list button span{font-size:22px;color:#9c5cff;width:26px;text-align:center}.more-list button b{margin-left:auto;font-size:24px;font-weight:400}.account-list button span{color:var(--white)}#subscriptionPlans{padding-top:10px;scroll-margin-top:90px}
+
+/* NEON EDITOR */
+.editor-panel{margin:42px 0 20px;padding:22px;background:var(--panel);border:1px solid var(--border);border-radius:18px;display:none}
+.editor-panel.active{display:block}.editor-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.editor-heading h3{font-family:Orbitron;font-size:18px}.editor-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.8fr);gap:22px;align-items:start}
+.editor-preview-wrap{background:#070b14;border:1px solid var(--border);border-radius:14px;padding:14px;display:grid;place-items:center;min-height:300px;overflow:hidden}.editor-preview{width:min(100%,430px);aspect-ratio:1/1;border-radius:8px;overflow:hidden;box-shadow:0 12px 35px #0008}.editor-preview svg{width:100%;height:100%;display:block}.editor-preview.story{aspect-ratio:9/16;width:min(100%,260px)}.editor-preview.flyer,.editor-preview.invite{aspect-ratio:7/10;width:min(100%,300px)}.editor-preview.banner{aspect-ratio:8/3;width:100%}
+.editor-controls{display:grid;gap:12px}.editor-field{display:grid;gap:6px}.editor-field label{font-size:11px;color:var(--muted)}.editor-field input,.editor-field select{width:100%;padding:11px;background:var(--bg);color:var(--white);border:1px solid var(--border);border-radius:8px;font:inherit;font-size:12px}.editor-field input[type=color]{height:44px;padding:4px}.editor-field input[type=range]{padding:0;accent-color:var(--blue)}.editor-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:5px}.editor-actions .btn{flex:1;min-width:110px}.saved-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}.saved-design{background:var(--panel);border:1px solid var(--border);padding:12px;border-radius:13px}.saved-design strong{display:block;font-size:12px;margin:9px 0}.saved-design p{font-size:10px;color:var(--muted);margin-bottom:9px}.saved-thumb{height:125px;border-radius:8px;overflow:hidden}.saved-thumb svg{width:100%;height:100%}.editor-hint{font-size:11px;color:var(--muted);line-height:1.7;margin:12px 0}
+@media(max-width:750px){.editor-layout{grid-template-columns:1fr}.editor-preview-wrap{min-height:250px}.saved-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:430px){.editor-panel{padding:14px}.saved-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:750px){.template-grid{grid-template-columns:repeat(2,1fr)}.app-screen{padding-top:100px}.bottom-nav button{font-size:9px}.bottom-nav button span{font-size:22px}.plans-grid{grid-template-columns:1fr}.hero{padding-top:100px}}
+@media(max-width:430px){.template-grid{grid-template-columns:1fr 1fr;gap:10px}.template-card{padding:9px}.template-art{height:155px;padding:12px}.template-art b{font-size:21px}.template-card h3{font-size:12px}.template-card p{font-size:10px}.profile-card,.upgrade-card{padding:15px}}
+
+
+/* NEON STUDIO - herramientas ampliadas */
+.editor-extra{margin-top:18px;padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--panel2)}
+.editor-extra h4{margin:0 0 12px;font-family:Orbitron;font-size:12px;color:var(--cyan)}
+.editor-extra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.editor-extra label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}
+.editor-extra select,.editor-extra input:not([type=file]){width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--white)}
+.editor-extra input[type=file]{width:100%;font-size:11px;color:var(--muted)}
+.profile-tools{padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:14px;margin:14px 0}
+.profile-tools input{width:100%;padding:12px;margin:6px 0 10px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--white)}
+.profile-tools small{color:var(--muted);line-height:1.6;display:block;margin-top:8px}
+@media(max-width:700px){.template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.editor-extra-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.template-grid{grid-template-columns:1fr}.template-art{height:210px}}
+
+</style>
+</head>
+<body>
+<div class="background-glow"></div><div class="grid-bg"></div>
+<header>
+ <div class="container navbar">
+  <a href="#inicio" class="logo">NEON <span>STUDIO</span></a>
+  
+  <div class="header-actions"><button class="icon-btn" onclick="openSettings()" aria-label="Configuración">⚙</button></div>
+ </div>
+ 
+</header>
+<section class="hero" id="inicio"><div class="container"><div class="hero-grid">
+ <div class="reveal"><span class="tag">ESTUDIO CREATIVO DIGITAL</span><h1>Ideas que <span class="gradient">brillan.</span><br>Diseños que impactan.</h1><p>Transformamos ideas en experiencias digitales. Creamos diseños, identidades visuales y proyectos web con una estética moderna, profesional y pensada para destacar.</p><div class="hero-buttons"><a href="#servicios" class="btn">Explorar servicios →</a><a href="#portfolio" class="btn btn-outline">Ver portfolio</a></div><div class="stats"><div class="stat"><strong>01</strong><p>Creatividad</p></div><div class="stat"><strong>02</strong><p>Innovación</p></div><div class="stat"><strong>03</strong><p>Diseño digital</p></div></div></div>
+ <div class="hero-image reveal"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1100&q=85" alt="Espacio de trabajo digital"><div class="hero-floating"><strong>NEON STUDIO</strong>Ideas que brillan.</div></div>
+</div></div></section>
+<section id="nosotros"><div class="container"><div class="section-title reveal"><span>CONOCENOS</span><h2>¿Qué es <span class="gradient">NEON STUDIO?</span></h2><p>Un espacio donde la creatividad y la tecnología se encuentran.</p></div>
+<div class="about-grid"><div class="about-image reveal"><img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1000&q=85" alt="Diseño creativo"></div><div class="about-text reveal"><h3>Diseñamos ideas para el mundo digital.</h3><p>NEON STUDIO es un proyecto creativo enfocado en el diseño gráfico, la creación de sitios web y el desarrollo de soluciones digitales.</p><p>Nuestro objetivo es ayudar a personas, emprendimientos y marcas a presentar sus ideas de una manera visual, clara y atractiva.</p><ul class="check-list"><li>Diseños modernos y personalizados.</li><li>Atención a los detalles.</li><li>Propuestas adaptadas a cada proyecto.</li><li>Experiencias pensadas para distintos dispositivos.</li></ul><button class="btn" onclick="goPage('ai')">Consultar con NEON AI</button></div></div></div></section>
+<section id="servicios"><div class="container"><div class="section-title reveal"><span>LO QUE HACEMOS</span><h2>Nuestros <span class="gradient">servicios</span></h2><p>Soluciones creativas para darle forma a tus ideas y mejorar la presencia visual de tu marca o proyecto.</p></div>
+<div class="services-grid">
+<article class="service-card reveal"><div class="service-image"><img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=900&q=85" alt="Diseño gráfico y composición visual"><span class="service-number">01</span></div><div class="service-content"><h3>Diseño gráfico</h3><p>Creamos piezas visuales para comunicar ideas, promocionar productos y darle personalidad a tu proyecto. Cada diseño busca combinar creatividad, claridad y una presentación atractiva.</p><h4>¿Qué incluye?</h4><ul><li>Logotipos y símbolos gráficos.</li><li>Flyers y carteles publicitarios.</li><li>Invitaciones digitales.</li><li>Banners y portadas.</li><li>Diseños promocionales.</li></ul><button class="btn btn-small" onclick="goPage('ai')">Consultar servicio →</button></div></article>
+<article class="service-card reveal"><div class="service-image"><img src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=900&q=85" alt="Diseño de páginas web"><span class="service-number">02</span></div><div class="service-content"><h3>Diseño web</h3><p>Diseñamos sitios web modernos, organizados y adaptables a celulares, tablets y computadoras. Una página web puede ayudarte a mostrar tus servicios, presentar tu marca o compartir información.</p><h4>¿Qué incluye?</h4><ul><li>Landing pages.</li><li>Catálogos digitales.</li><li>Páginas informativas.</li><li>Diseño adaptable a móviles.</li><li>Secciones de contacto.</li></ul><button class="btn btn-small" onclick="goPage('ai')">Consultar servicio →</button></div></article>
+<article class="service-card reveal"><div class="service-image"><img src="https://images.unsplash.com/photo-1611162616305-529d3e9a9e6f?auto=format&fit=crop&w=900&q=85" alt="Redes sociales y contenido digital"><span class="service-number">03</span></div><div class="service-content"><h3>Redes sociales</h3><p>Diseñamos contenido visual para que tus perfiles tengan una imagen coherente y reconocible. Creamos piezas que permiten presentar productos, anunciar novedades y comunicar información.</p><h4>¿Qué incluye?</h4><ul><li>Publicaciones para redes.</li><li>Historias y portadas.</li><li>Plantillas visuales.</li><li>Banners para perfiles.</li><li>Contenido promocional.</li></ul><button class="btn btn-small" onclick="goPage('ai')">Consultar servicio →</button></div></article>
+<article class="service-card reveal"><div class="service-image"><img src="https://images.unsplash.com/photo-1634942536790-2531a6c9c4e3?auto=format&fit=crop&w=900&q=85" alt="Identidad visual y marca"><span class="service-number">04</span></div><div class="service-content"><h3>Identidad visual</h3><p>Construimos una imagen visual coherente para que tu marca tenga personalidad propia. Trabajamos con elementos que ayudan a reconocerla y mantener una misma estética en distintos medios.</p><h4>¿Qué incluye?</h4><ul><li>Diseño de logotipo.</li><li>Paleta de colores.</li><li>Selección de tipografías.</li><li>Elementos gráficos de marca.</li><li>Guía visual básica.</li></ul><button class="btn btn-small" onclick="goPage('ai')">Consultar servicio →</button></div></article>
+<article class="service-card reveal"><div class="service-image"><img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=900&q=85" alt="Diseño de interfaces"><span class="service-number">05</span></div><div class="service-content"><h3>Diseño UI/UX</h3><p>Proyectamos interfaces digitales fáciles de entender y utilizar. Organizamos pantallas, botones, menús y elementos visuales para que la experiencia sea clara y agradable.</p><h4>¿Qué incluye?</h4><ul><li>Diseño de pantallas.</li><li>Prototipos visuales.</li><li>Interfaces para aplicaciones.</li><li>Diseño de navegación.</li><li>Organización de contenidos.</li></ul><button class="btn btn-small" onclick="goPage('ai')">Consultar servicio →</button></div></article>
+<article class="service-card reveal"><div class="service-image"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=85" alt="Proyectos digitales y tecnología"><span class="service-number">06</span></div><div class="service-content"><h3>Proyectos digitales</h3><p>Exploramos ideas tecnológicas y desarrollamos propuestas digitales que pueden convertirse en herramientas útiles para personas, emprendimientos o comunidades.</p><h4>¿Qué incluye?</h4><ul><li>Conceptos de aplicaciones.</li><li>Propuestas de productos digitales.</li><li>Diseño de experiencias.</li><li>Presentaciones de proyectos.</li><li>Prototipos iniciales.</li></ul><button class="btn btn-small" onclick="goPage('ai')">Consultar servicio →</button></div></article>
+</div></div></section>
+<section id="diferenciales"><div class="container"><div class="section-title reveal"><span>NUESTRA FORMA DE TRABAJAR</span><h2>¿Por qué <span class="gradient">elegirnos?</span></h2><p>Buscamos que cada proyecto tenga una identidad propia.</p></div><div class="features-grid">
+<div class="feature reveal"><div class="feature-icon">✦</div><h3>Creatividad</h3><p>Ideas visuales pensadas para diferenciar cada proyecto.</p></div>
+<div class="feature reveal"><div class="feature-icon">◈</div><h3>Personalización</h3><p>Diseños adaptados a los objetivos y necesidades de cada cliente.</p></div>
+<div class="feature reveal"><div class="feature-icon">⌘</div><h3>Estilo moderno</h3><p>Una estética actual, ordenada y enfocada en la comunicación.</p></div>
+<div class="feature reveal"><div class="feature-icon">◎</div><h3>Atención al detalle</h3><p>Cuidamos la composición, los colores y la presentación.</p></div>
+<div class="feature reveal"><div class="feature-icon">↗</div><h3>Adaptabilidad</h3><p>Propuestas pensadas para distintos formatos y pantallas.</p></div>
+<div class="feature reveal"><div class="feature-icon">✧</div><h3>Innovación</h3><p>Exploramos nuevas formas de presentar ideas digitales.</p></div>
+</div></div></section>
+<section id="proceso"><div class="container"><div class="section-title reveal"><span>ASÍ TRABAJAMOS</span><h2>Del concepto al <span class="gradient">resultado</span></h2><p>Un proceso organizado para entender y desarrollar cada propuesta.</p></div><div class="process-grid">
+<div class="process reveal"><b>01</b><h3>Nos contás tu idea</h3><p>Recibimos la información y conocemos lo que necesitás.</p></div>
+<div class="process reveal"><b>02</b><h3>Planificamos</h3><p>Definimos el objetivo, el estilo y las características del proyecto.</p></div>
+<div class="process reveal"><b>03</b><h3>Diseñamos</h3><p>Preparamos una propuesta visual de acuerdo con lo conversado.</p></div>
+<div class="process reveal"><b>04</b><h3>Entregamos</h3><p>Presentamos el resultado acordado y sus archivos correspondientes.</p></div>
+</div></div></section>
+<section id="portfolio"><div class="container"><div class="section-title reveal"><span>NUESTROS TRABAJOS</span><h2>Portfolio <span class="gradient">creativo</span></h2><p>Una muestra de estilos y conceptos visuales que pueden formar parte de nuestros proyectos.</p></div>
+<div class="filters"><button class="filter-btn active" onclick="filterPortfolio('all',this)">Todos</button><button class="filter-btn" onclick="filterPortfolio('grafico',this)">Diseño gráfico</button><button class="filter-btn" onclick="filterPortfolio('web',this)">Web</button><button class="filter-btn" onclick="filterPortfolio('social',this)">Redes sociales</button></div>
+<div class="portfolio-grid">
+<article class="portfolio-item" data-category="grafico"><img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=850&q=85" alt="Concepto de diseño gráfico"><div class="portfolio-info"><h3>Concepto de identidad</h3><p>Diseño gráfico · Proyecto conceptual</p></div></article>
+<article class="portfolio-item" data-category="web"><img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=850&q=85" alt="Diseño web"><div class="portfolio-info"><h3>Experiencia web</h3><p>Diseño web · Proyecto conceptual</p></div></article>
+<article class="portfolio-item" data-category="social"><img src="https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=850&q=85" alt="Contenido para redes sociales"><div class="portfolio-info"><h3>Contenido digital</h3><p>Redes sociales · Proyecto conceptual</p></div></article>
+<article class="portfolio-item" data-category="grafico"><img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=850&q=85" alt="Composición gráfica"><div class="portfolio-info"><h3>Composición visual</h3><p>Diseño gráfico · Proyecto conceptual</p></div></article>
+<article class="portfolio-item" data-category="web"><img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=850&q=85" alt="Diseño de interfaz web"><div class="portfolio-info"><h3>Interfaz digital</h3><p>Diseño web · Proyecto conceptual</p></div></article>
+<article class="portfolio-item" data-category="social"><img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=850&q=85" alt="Diseño de presentación digital"><div class="portfolio-info"><h3>Estética de marca</h3><p>Contenido visual · Proyecto conceptual</p></div></article>
+</div><p class="form-note" style="text-align:center;margin-top:20px">Las imágenes del portfolio son ilustrativas y no representan necesariamente trabajos realizados para clientes.</p>
+</div></section>
+
+<section id="faq"><div class="container"><div class="section-title reveal"><span>INFORMACIÓN</span><h2>Preguntas <span class="gradient">frecuentes</span></h2><p>Algunas respuestas para conocer mejor nuestro trabajo.</p></div><div class="faq-list">
+<div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">¿Cómo puedo empezar un diseño?<span>+</span></div><div class="faq-answer">Podés entrar en NEON AI para organizar tu idea y conocer los próximos pasos.</div></div>
+<div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">¿Los diseños son personalizados?<span>+</span></div><div class="faq-answer">La idea es adaptar cada propuesta al objetivo, estilo y necesidades de cada proyecto.</div></div>
+<div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">¿Cómo se determina el precio?<span>+</span></div><div class="faq-answer">Depende del tipo de servicio, la cantidad de piezas, la complejidad y el alcance del trabajo. Se informa una propuesta antes de comenzar.</div></div>
+<div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">¿Puedo pedir una página web?<span>+</span></div><div class="faq-answer">Podés consultar por landing pages, catálogos y páginas informativas. La disponibilidad y el alcance se confirman al evaluar el proyecto.</div></div>
+<div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">¿Cómo recibo mi proyecto?<span>+</span></div><div class="faq-answer">El formato de entrega se acuerda según el servicio solicitado y las características del trabajo.</div></div>
+</div></div></section>
+<section><div class="container"><div class="cta reveal"><h2>Tu próxima idea puede <span class="gradient">brillar.</span></h2><p>Contanos qué tenés en mente y empecemos a darle forma.</p><button class="btn" onclick="goPage('ai')">Empezar un proyecto →</button></div></div></section>
+
+<footer><div class="container footer-content"><div><a href="#inicio" class="logo">NEON <span>STUDIO</span></a><p style="margin-top:10px">Ideas que brillan. Diseños que impactan.</p></div><div class="footer-links"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#portfolio">Portfolio</a><a href="#faq">Preguntas frecuentes</a></div><p>© <span id="year"></span> NEON STUDIO. Todos los derechos reservados.</p></div></footer>
+
+<main id="appScreens">
+<section class="app-screen" id="screen-designs"><div class="container"><div class="section-title"><span>ESPACIO PERSONAL</span><h2>Tus <span class="gradient">diseños</span></h2><p>Acá vas a encontrar los proyectos que guardes en NEON STUDIO.</p></div><div id="savedEmpty" class="empty-state"><div class="empty-icon">▱</div><h3>Todavía no hay diseños guardados</h3><p>Elegí una plantilla, editá sus textos y colores, y guardala en este dispositivo.</p><button class="btn" onclick="goPage('templates')">Explorar plantillas</button></div><div class="saved-grid" id="savedDesigns"></div></div></section>
+<section class="app-screen" id="screen-templates"><div class="container"><div class="section-title"><span>BIBLIOTECA CREATIVA</span><h2>Plantillas <span class="gradient">gratuitas</span></h2><p>Elegí un punto de partida para tu próxima creación.</p></div><div class="template-grid">
+<article class="template-card"><div class="template-art art-post"><small>NEON SOCIAL</small><b>MAKE<br>IT HAPPEN</b><span>POST · 1080 × 1080</span></div><h3>Post para Instagram</h3><p>Una publicación cuadrada para redes.</p><div class="editor-actions"><button class="btn btn-small" onclick="editTemplate('post')">Editar diseño</button><button class="btn btn-small btn-outline" onclick="downloadTemplate('post')">SVG</button></div></article>
+<article class="template-card"><div class="template-art art-story"><small>YOUR STORY</small><b>NEW<br>DROP</b><span>STORY · 1080 × 1920</span></div><h3>Historia para redes</h3><p>Formato vertical para anunciar novedades.</p><div class="editor-actions"><button class="btn btn-small" onclick="editTemplate('story')">Editar diseño</button><button class="btn btn-small btn-outline" onclick="downloadTemplate('story')">SVG</button></div></article>
+<article class="template-card"><div class="template-art art-flyer"><small>EVENT / 2027</small><b>BIG<br>IDEAS</b><span>FLYER · A4</span></div><h3>Flyer promocional</h3><p>Una base para promociones y eventos.</p><div class="editor-actions"><button class="btn btn-small" onclick="editTemplate('flyer')">Editar diseño</button><button class="btn btn-small btn-outline" onclick="downloadTemplate('flyer')">SVG</button></div></article>
+<article class="template-card"><div class="template-art art-invite"><small>YOU'RE INVITED</small><b>LET'S<br>CELEBRATE</b><span>INVITACIÓN</span></div><h3>Invitación digital</h3><p>Diseño inicial para una invitación.</p><div class="editor-actions"><button class="btn btn-small" onclick="editTemplate('invite')">Editar diseño</button><button class="btn btn-small btn-outline" onclick="downloadTemplate('invite')">SVG</button></div></article>
+<article class="template-card"><div class="template-art art-cover"><small>PLAYLIST</small><b>YOUR<br>SOUND</b><span>COVER ART</span></div><h3>Portada creativa</h3><p>Una portada para listas o proyectos.</p><div class="editor-actions"><button class="btn btn-small" onclick="editTemplate('cover')">Editar diseño</button><button class="btn btn-small btn-outline" onclick="downloadTemplate('cover')">SVG</button></div></article>
+<article class="template-card"><div class="template-art art-banner"><small>ONLINE STORE</small><b>NEW<br>COLLECTION</b><span>BANNER</span></div><h3>Banner digital</h3><p>Base visual para una página o tienda.</p><div class="editor-actions"><button class="btn btn-small" onclick="editTemplate('banner')">Editar diseño</button><button class="btn btn-small btn-outline" onclick="downloadTemplate('banner')">SVG</button></div></article>
+</div>
+<div class="editor-panel" id="neonEditor"><div class="editor-heading"><div><span class="tag">NEON EDITOR</span><h3 style="margin-top:10px">Personalizá tu diseño</h3></div><button class="btn btn-outline btn-small" onclick="closeEditor()">Cerrar editor</button></div>
+<div class="editor-layout"><div class="editor-preview-wrap"><div class="editor-preview" id="editorPreview"></div></div><div class="editor-controls">
+<div class="editor-field"><label for="designTitle">Texto principal</label><input id="designTitle" maxlength="42" value="TU IDEA" oninput="updateEditor()"></div>
+<div class="editor-field"><label for="designSubtitle">Texto secundario</label><input id="designSubtitle" maxlength="70" value="CREÁ ALGO INCREÍBLE" oninput="updateEditor()"></div>
+<div class="editor-field"><label for="designBg">Color de fondo</label><input id="designBg" type="color" value="#142b68" oninput="updateEditor()"></div>
+<div class="editor-field"><label for="designAccent">Color de detalle</label><input id="designAccent" type="color" value="#61d5ff" oninput="updateEditor()"></div>
+<div class="editor-field"><label for="designFont">Tipografía</label><select id="designFont" onchange="updateEditor()"><option value="Arial, sans-serif">Arial</option><option value="Georgia, serif">Georgia</option><option value="Verdana, sans-serif">Verdana</option><option value="Trebuchet MS, sans-serif">Trebuchet</option></select></div>
+<div class="editor-field"><label for="designAlign">Alineación</label><select id="designAlign" onchange="updateEditor()"><option value="start">Izquierda</option><option value="middle">Centro</option><option value="end">Derecha</option></select></div>
+<div class="editor-field"><label for="designSize">Tamaño del título</label><input id="designSize" type="range" min="7" max="17" value="12" oninput="updateEditor()"></div>
+<div class="editor-extra"><h4>ELEMENTOS Y RECURSOS</h4><div class="editor-extra-grid">
+<div><label for="elementType">Forma</label><select id="elementType" onchange="updateEditor()"><option value="circle">Círculo</option><option value="rect">Rectángulo</option><option value="line">Línea</option><option value="none">Sin forma</option></select></div>
+<div><label for="elementColor">Color del elemento</label><input id="elementColor" type="color" value="#61d5ff" oninput="updateEditor()"></div>
+<div><label for="stickerChoice">Sticker</label><select id="stickerChoice" onchange="updateEditor()"><option value="none">Ninguno</option><option value="star">Estrella ✦</option><option value="heart">Corazón ♥</option><option value="spark">Destello ✧</option><option value="smile">Carita ☺</option></select></div>
+<div><label for="elementPosition">Posición</label><select id="elementPosition" onchange="updateEditor()"><option value="top">Arriba</option><option value="center" selected>Centro</option><option value="bottom">Abajo</option></select></div>
+<div style="grid-column:1/-1"><label for="designImage">Agregar imagen (JPG/PNG, hasta 1 MB)</label><input id="designImage" type="file" accept="image/png,image/jpeg,image/webp" onchange="loadDesignImage(event)"></div>
+</div><button class="btn btn-small btn-outline" style="margin-top:10px" onclick="removeDesignImage()">Quitar imagen</button></div>
+<div class="editor-actions"><button class="btn btn-small" onclick="saveCurrentDesign()">Guardar diseño</button><button class="btn btn-small btn-outline" onclick="exportCurrentPNG()">Descargar PNG</button><button class="btn btn-small btn-outline" onclick="exportCurrentSVG()">Descargar SVG</button></div>
+<p class="editor-hint">Los diseños se guardan en este dispositivo. Al iniciar sesión, también se sincronizan con tu cuenta de Firebase.</p>
+</div></div></div>
+<p class="plan-note">Las plantillas se descargan como SVG, un formato vectorial que podés abrir y editar con aplicaciones compatibles.</p></div></section>
+<section class="app-screen" id="screen-ai"><div class="container"><div class="section-title"><span>ASISTENTE CREATIVO</span><h2>NEON <span class="gradient">AI</span></h2><p>Contame qué querés crear y recibí orientación para organizar tu idea.</p></div><div class="ai-panel"><div class="ai-orb">✦</div><h3>¿Qué vamos a crear hoy?</h3><p>Podés preguntarme sobre diseños, identidad visual, redes sociales, páginas web o ideas para tu proyecto.</p><div class="ai-prompts"><button class="filter-btn" onclick="askAI('Quiero crear un logo para mi marca')">Crear un logo</button><button class="filter-btn" onclick="askAI('Necesito una publicación para Instagram')">Diseño para Instagram</button><button class="filter-btn" onclick="askAI('Quiero armar una página web')">Crear una página web</button></div><div class="ai-chat"><div class="chat-messages" id="aiMessages"><div class="message bot">¡Hola! Soy NEON AI. ¿Qué idea tenés en mente?</div></div><div class="chat-input"><input id="aiInput" placeholder="Escribí tu idea..." onkeydown="if(event.key==='Enter')sendAI()"><button onclick="sendAI()">➤</button></div></div><p class="plan-note">Esta versión ofrece respuestas automáticas básicas; todavía no está conectada a un modelo de inteligencia artificial externo.</p></div></div></section>
+<section class="app-screen" id="screen-more"><div class="container"><div class="section-title"><span>NEON STUDIO</span><h2>Más <span class="gradient">opciones</span></h2><p>Tu espacio, tus herramientas y la configuración de la plataforma.</p></div><div class="profile-card"><div class="profile-avatar">N</div><div><b>NEON STUDIO</b><p>Cuenta de usuario</p></div><span class="profile-arrow">⌄</span></div><div class="profile-tools" id="firebaseAccount"><h3 style="margin-bottom:8px">Tu cuenta NEON STUDIO</h3><p id="authStatus" style="font-size:12px;color:var(--muted);margin:8px 0 12px">Conectate para sincronizar tus diseños con tu cuenta.</p><label for="authName">Nombre</label><input id="authName" maxlength="40" autocomplete="name" placeholder="Tu nombre"><label for="authEmail">Correo electrónico</label><input id="authEmail" type="email" maxlength="100" autocomplete="email" placeholder="tunombre@correo.com"><label for="authPassword">Contraseña</label><input id="authPassword" type="password" minlength="6" autocomplete="current-password" placeholder="Mínimo 6 caracteres"><div class="editor-actions" style="margin-top:10px"><button class="btn btn-small" onclick="neonRegister()">Crear cuenta</button><button class="btn btn-small btn-outline" onclick="neonLogin()">Iniciar sesión</button></div><button class="btn btn-small btn-outline" style="width:100%;margin-top:9px" onclick="neonGoogleLogin()">Continuar con Google</button><button class="btn btn-small btn-outline" id="logoutButton" style="width:100%;margin-top:9px;display:none" onclick="neonLogout()">Cerrar sesión</button><small>Los diseños se guardan en este dispositivo y, cuando iniciás sesión, también se sincronizan en tu espacio privado de Firestore. No compartas tu contraseña.</small><p id="profileStatus" style="font-size:12px;margin-top:8px;color:var(--cyan)"></p></div><div class="upgrade-card"><div><h3>♛ Mejorá tu experiencia</h3><p>Desbloqueá herramientas y recursos adicionales.</p></div><button class="upgrade-btn" onclick="document.getElementById('subscriptionPlans').scrollIntoView({behavior:'smooth'})">Ver planes</button></div><div class="more-list">
+<button onclick="showMoreInfo('Brand','Herramientas para definir la identidad visual de tu marca.')"><span>▣</span>Brand <b>›</b></button><button onclick="showMoreInfo('Apps','Conocé las aplicaciones y herramientas disponibles en NEON STUDIO.')"><span>⊞</span>Apps <b>›</b></button><button onclick="showMoreInfo('Print Shop','Preparación de diseños para impresión. Próximamente.')"><span>▤</span>Print Shop <b>›</b></button><button onclick="showMoreInfo('Dream Lab','Un espacio para explorar ideas visuales. Próximamente.')"><span>✧</span>Dream Lab <b>›</b></button><button onclick="showMoreInfo('Grow','Recursos para hacer crecer tu proyecto digital.')"><span>♧</span>Grow <b>›</b></button><button onclick="showMoreInfo('Design School','Consejos y recursos para aprender diseño. Próximamente.')"><span>✪</span>Design School <b>›</b></button></div><div class="more-list account-list"><button onclick="showMoreInfo('Tu cuenta','La gestión de cuentas todavía no está habilitada en esta versión.')"><span>◎</span>Tu cuenta <b>›</b></button><button onclick="openSettings()"><span>◐</span>Tema y configuración <b>›</b></button><button onclick="showMoreInfo('Ayuda y comentarios','Podés consultar NEON AI para recibir orientación sobre el uso de la plataforma.')"><span>ⓘ</span>Ayuda y comentarios <b>›</b></button></div>
+<div id="subscriptionPlans"><div class="section-title" style="margin:55px 0 25px"><span>MEMBRESÍAS</span><h2>Elegí tu <span class="gradient">plan</span></h2></div><div class="plans-grid"><article class="plan"><h3>FREE</h3><div class="plan-price">$0 <small>ARS</small></div><p class="plan-desc">Para empezar a crear.</p><ul><li>Crear proyectos</li><li>Herramientas básicas</li><li>Plantillas gratuitas</li><li>Guardar proyectos en este dispositivo</li></ul><button class="btn" onclick="showPlanNotice('FREE')">Plan actual</button></article><article class="plan featured"><h3>PRO</h3><div class="plan-price">$4.999 <small>ARS / mes</small></div><p class="plan-desc">Más recursos para tus ideas.</p><ul><li>Todo lo incluido en FREE</li><li>Herramientas avanzadas</li><li>Plantillas exclusivas</li><li>Personalización avanzada</li></ul><button class="btn" onclick="showPlanNotice('PRO')">Elegir PRO</button></article><article class="plan"><h3>PREMIUM</h3><div class="plan-price">$19.999 <small>ARS / año</small></div><p class="plan-desc">Una experiencia ampliada.</p><ul><li>Todo lo incluido en PRO</li><li>Recursos exclusivos</li><li>Funciones profesionales</li><li>Herramientas premium</li></ul><button class="btn" onclick="showPlanNotice('PREMIUM')">Elegir PREMIUM</button></article></div><p class="plan-note">Los pagos y las funciones de suscripción todavía no están habilitados.</p></div></div></section>
+</main>
+<nav class="bottom-nav" aria-label="Navegación principal"><button class="active" data-page="home" onclick="goPage('home')"><span>⌂</span>Inicio</button><button data-page="designs" onclick="goPage('designs')"><span>▱</span>Tus diseños</button><button data-page="templates" onclick="goPage('templates')"><span>◫</span>Plantillas</button><button data-page="ai" onclick="goPage('ai')"><span>✦</span>NEON AI</button><button data-page="more" onclick="goPage('more')"><span>•••</span>Más</button></nav>
+
+<div class="overlay" id="overlay" onclick="closeSettings()"></div>
+<aside class="settings-panel" id="settingsPanel"><div class="settings-head"><h3>CONFIGURACIÓN</h3><button class="close-btn" onclick="closeSettings()">×</button></div>
+<div class="setting"><label for="theme">Apariencia</label><select id="theme" onchange="changeTheme(this.value)"><option value="dark">Oscuro</option><option value="light">Claro</option><option value="auto">Automático</option></select></div>
+<div class="setting"><label for="language">Idioma</label><select id="language" onchange="changeLanguage(this.value)"><option value="es">Español</option><option value="en">English (interfaz básica)</option></select></div>
+<div class="setting"><label for="fontSize">Tamaño del texto</label><select id="fontSize" onchange="changeFont(this.value)"><option value="normal">Normal</option><option value="large">Grande</option></select></div>
+<div class="setting"><label for="motion">Animaciones</label><select id="motion" onchange="changeMotion(this.value)"><option value="normal">Activadas</option><option value="reduced">Reducidas</option></select><p>Podés reducir los movimientos y efectos visuales.</p></div>
+<div class="setting"><label>Privacidad</label><p>Esta página guarda tus preferencias visuales en el almacenamiento local del navegador. No se recopilan datos mediante formularios en esta versión.</p></div>
+<div class="setting"><label>Acerca de</label><p>NEON STUDIO · Versión 3.2</p><p>Ideas que brillan. Diseños que impactan.</p></div>
+<button class="btn btn-outline" style="width:100%;margin-top:20px" onclick="resetSettings()">Restablecer ajustes</button></aside>
+
+<script>
+
+document.getElementById("year").textContent=new Date().getFullYear();
+function toggleMenu(){}
+
+function goPage(page){if(page==='designs')renderSavedDesigns();document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.querySelectorAll('.app-screen').forEach(s=>s.classList.remove('active'));const homeSections=[...document.querySelectorAll('body > section, body > footer')];homeSections.forEach(el=>el.style.display=page==='home'?'':'none');const target=document.getElementById('screen-'+page);if(target)target.classList.add('active');document.getElementById('appScreens').style.display=page==='home'?'none':'block';window.scrollTo({top:0,behavior:'instant'});}
+function loadLocalProfile(){try{const p=JSON.parse(localStorage.getItem('neonLocalProfile')||'{}');const n=document.getElementById('profileName'),e=document.getElementById('profileEmail');if(n)n.value=p.name||'';if(e)e.value=p.email||'';const card=document.querySelector('.profile-card');if(card&&p.name){card.querySelector('b').textContent=p.name;card.querySelector('p').textContent=p.email||'Perfil local';card.querySelector('.profile-avatar').textContent=(p.name.trim()[0]||'N').toUpperCase()}}catch(e){}}
+function saveLocalProfile(){const name=document.getElementById('profileName').value.trim(),email=document.getElementById('profileEmail').value.trim();if(!name){alert('Escribí un nombre para el perfil.');return}if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert('Revisá el correo electrónico.');return}const p={name,email};localStorage.setItem('neonLocalProfile',JSON.stringify(p));loadLocalProfile();document.getElementById('profileStatus').textContent='Perfil guardado en este dispositivo.'}
+function clearLocalProfile(){localStorage.removeItem('neonLocalProfile');document.getElementById('profileName').value='';document.getElementById('profileEmail').value='';document.getElementById('profileStatus').textContent='Perfil local borrado.';const card=document.querySelector('.profile-card');if(card){card.querySelector('b').textContent='NEON STUDIO';card.querySelector('p').textContent='Cuenta de usuario';card.querySelector('.profile-avatar').textContent='N'}}
+function showMoreInfo(title,description){alert(title+'\n\n'+description)}
+const templateData={post:['1080','1080','#142b68','MAKE IT HAPPEN'],story:['1080','1920','#7439c6','NEW DROP'],flyer:['1240','1754','#e7a43a','BIG IDEAS'],invite:['1080','1350','#7a315d',"LET'S CELEBRATE"],cover:['1200','1200','#087f91','YOUR SOUND'],banner:['1600','600','#5367c8','NEW COLLECTION']};
+let currentTemplate='post';
+const templateLabels={post:'Post para Instagram',story:'Historia para redes',flyer:'Flyer promocional',invite:'Invitación digital',cover:'Portada creativa',banner:'Banner digital'};
+function xmlSafe(value){return String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]))}
+let designImageData='';
+function editorState(){return {kind:currentTemplate,title:document.getElementById('designTitle').value.trim()||'TU IDEA',subtitle:document.getElementById('designSubtitle').value.trim(),bg:document.getElementById('designBg').value,accent:document.getElementById('designAccent').value,font:document.getElementById('designFont').value,align:document.getElementById('designAlign').value,size:Number(document.getElementById('designSize').value),shape:document.getElementById('elementType')?.value||'circle',elementColor:document.getElementById('elementColor')?.value||'#61d5ff',sticker:document.getElementById('stickerChoice')?.value||'none',position:document.getElementById('elementPosition')?.value||'center',image:designImageData||''}}
+function buildDesignSVG(d){const size=templateData[d.kind]||templateData.post,w=Number(size[0]),h=Number(size[1]),x=d.align==='middle'?w/2:d.align==='end'?w*.92:w*.08,anchor=d.align==='middle'?'middle':d.align==='end'?'end':'start';const words=xmlSafe(d.title).split(/\s+/);const titleLines=words.length>3?[words.slice(0,2).join(' '),words.slice(2).join(' ')]:[words.join(' ')];const titleY=h*.47;const titleSize=Math.min(w,h)*d.size/100;const lines=titleLines.map((line,i)=>`<text x="${x}" y="${titleY+i*titleSize*1.15}" text-anchor="${anchor}" font-family="${xmlSafe(d.font)}" font-size="${titleSize}" font-weight="800" fill="#ffffff">${line}</text>`).join('');let shape='';const ex=d.elementColor||d.accent,ey=d.position==='top'?h*.25:d.position==='bottom'?h*.76:h*.61;if(d.shape==='circle')shape=`<circle cx="${w*.82}" cy="${ey}" r="${Math.min(w,h)*.09}" fill="${ex}" opacity=".8"/>`;if(d.shape==='rect')shape=`<rect x="${w*.68}" y="${ey-Math.min(w,h)*.055}" width="${Math.min(w,h)*.22}" height="${Math.min(w,h)*.11}" rx="${Math.min(w,h)*.025}" fill="${ex}" opacity=".85"/>`;if(d.shape==='line')shape=`<path d="M${w*.68} ${ey} L${w*.92} ${ey}" stroke="${ex}" stroke-width="${Math.max(5,Math.min(w,h)*.012)}" stroke-linecap="round"/>`;let sticker='';const st=d.sticker||'none',stickerText={star:'✦',heart:'♥',spark:'✧',smile:'☺'}[st];if(stickerText)sticker=`<text x="${w*.82}" y="${h*.34}" text-anchor="middle" font-size="${Math.min(w,h)*.11}" fill="${ex}">${stickerText}</text>`;let image='';if(d.image&&/^data:image\/(png|jpeg|webp);base64,/.test(d.image))image=`<image href="${d.image}" x="${w*.63}" y="${h*.58}" width="${w*.28}" height="${h*.24}" preserveAspectRatio="xMidYMid slice"/>`;return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${d.bg}"/><stop offset="1" stop-color="#05070d"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#bg)"/><circle cx="${w*.86}" cy="${h*.18}" r="${Math.min(w,h)*.22}" fill="${d.accent}" opacity=".22"/><path d="M0 ${h*.83} Q${w*.45} ${h*.68} ${w} ${h*.88} L${w} ${h} L0 ${h}Z" fill="${d.accent}" opacity=".12"/>${shape}${sticker}${image}<text x="${x}" y="${h*.13}" text-anchor="${anchor}" font-family="${xmlSafe(d.font)}" font-size="${Math.min(w,h)*.027}" letter-spacing="5" fill="#fff">NEON STUDIO</text>${lines}<text x="${x}" y="${h*.9}" text-anchor="${anchor}" font-family="${xmlSafe(d.font)}" font-size="${Math.min(w,h)*.025}" fill="#fff" opacity=".88">${xmlSafe(d.subtitle)}</text></svg>`}
+function loadDesignImage(event){const file=event.target.files&&event.target.files[0];if(!file)return;if(!['image/png','image/jpeg','image/webp'].includes(file.type)){alert('Elegí una imagen PNG, JPG o WEBP.');event.target.value='';return}if(file.size>1024*1024){alert('La imagen supera 1 MB. Elegí una versión más liviana.');event.target.value='';return}const reader=new FileReader();reader.onload=()=>{designImageData=String(reader.result||'');updateEditor()};reader.readAsDataURL(file)}
+function removeDesignImage(){designImageData='';const input=document.getElementById('designImage');if(input)input.value='';updateEditor()}
+function editTemplate(kind){currentTemplate=kind;designImageData='';const d=templateData[kind];document.getElementById('designTitle').value=d[3];document.getElementById('designSubtitle').value='TU TEXTO AQUÍ · PERSONALIZÁ TU IDEA';document.getElementById('designBg').value=d[2];document.getElementById('designAccent').value='#61d5ff';document.getElementById('designFont').value='Arial, sans-serif';document.getElementById('designAlign').value='start';document.getElementById('designSize').value=12;document.getElementById('elementType').value='circle';document.getElementById('elementColor').value='#61d5ff';document.getElementById('stickerChoice').value='none';document.getElementById('elementPosition').value='center';document.getElementById('designImage').value='';document.getElementById('neonEditor').classList.add('active');updateEditor();document.getElementById('neonEditor').scrollIntoView({behavior:'smooth',block:'start'})}
+function updateEditor(){const d=editorState(),preview=document.getElementById('editorPreview');preview.className='editor-preview '+d.kind;preview.innerHTML=buildDesignSVG(d)}
+function closeEditor(){document.getElementById('neonEditor').classList.remove('active')}
+function downloadBlob(content,type,name){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200)}
+function exportCurrentSVG(){const d=editorState();downloadBlob(buildDesignSVG(d),'image/svg+xml;charset=utf-8','neon-studio-'+d.kind+'.svg')}
+function exportCurrentPNG(){const d=editorState(),svg=buildDesignSVG(d),blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),url=URL.createObjectURL(blob),img=new Image();img.onload=()=>{const c=document.createElement('canvas'),size=templateData[d.kind];c.width=Number(size[0]);c.height=Number(size[1]);const ctx=c.getContext('2d');ctx.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(png=>{if(!png)return;const pngUrl=URL.createObjectURL(png),a=document.createElement('a');a.href=pngUrl;a.download='neon-studio-'+d.kind+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(pngUrl),1200)},'image/png')};img.onerror=()=>{URL.revokeObjectURL(url);alert('No se pudo generar el PNG en este navegador. Probá descargar el SVG.')};img.src=url}
+function getSavedDesigns(){try{return JSON.parse(localStorage.getItem('neonSavedDesigns')||'[]')}catch(e){return []}}
+function saveCurrentDesign(){const d=editorState(),items=getSavedDesigns();d.id=Date.now();d.name=templateLabels[d.kind]+' · '+(d.title.slice(0,22));items.unshift(d);localStorage.setItem('neonSavedDesigns',JSON.stringify(items.slice(0,30)));renderSavedDesigns();alert('Diseño guardado en Tus diseños.')}
+function renderSavedDesigns(){const items=getSavedDesigns(),grid=document.getElementById('savedDesigns'),empty=document.getElementById('savedEmpty');if(!grid||!empty)return;empty.style.display=items.length?'none':'block';grid.innerHTML=items.map(d=>`<article class="saved-design"><div class="saved-thumb">${buildDesignSVG(d)}</div><strong>${xmlSafe(d.name)}</strong><p>${templateLabels[d.kind]||'Diseño'}</p><div class="editor-actions"><button class="btn btn-small" onclick="loadSavedDesign(${d.id})">Editar</button><button class="btn btn-small btn-outline" onclick="deleteSavedDesign(${d.id})">Borrar</button></div></article>`).join('')}
+function loadSavedDesign(id){const d=getSavedDesigns().find(x=>x.id===id);if(!d)return;currentTemplate=d.kind;document.getElementById('designTitle').value=d.title;document.getElementById('designSubtitle').value=d.subtitle;document.getElementById('designBg').value=d.bg;document.getElementById('designAccent').value=d.accent;document.getElementById('designFont').value=d.font;document.getElementById('designAlign').value=d.align;document.getElementById('designSize').value=d.size;document.getElementById('elementType').value=d.shape||'circle';document.getElementById('elementColor').value=d.elementColor||'#61d5ff';document.getElementById('stickerChoice').value=d.sticker||'none';document.getElementById('elementPosition').value=d.position||'center';designImageData=d.image||'';document.getElementById('designImage').value='';goPage('templates');document.getElementById('neonEditor').classList.add('active');updateEditor();document.getElementById('neonEditor').scrollIntoView({behavior:'smooth'})}
+function deleteSavedDesign(id){localStorage.setItem('neonSavedDesigns',JSON.stringify(getSavedDesigns().filter(d=>d.id!==id)));renderSavedDesigns()}
+
+function downloadTemplate(kind){const d=templateData[kind];if(!d)return;const [w,h,bg,title]=d;const lines=title.split(' ').map((word,i)=>`<text x="8%" y="${45+i*12}%" font-family="Arial,sans-serif" font-size="${Math.min(110,Number(w)/8)}" font-weight="800" fill="#ffffff">${word}</text>`).join('');const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${bg}"/><stop offset="1" stop-color="#05070d"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/><circle cx="85%" cy="18%" r="${Math.min(Number(w),Number(h))*.22}" fill="#61d5ff" opacity=".18"/><text x="8%" y="12%" font-family="Arial" font-size="${Math.min(28,Number(w)/35)}" letter-spacing="5" fill="#ffffff">NEON STUDIO</text>${lines}<text x="8%" y="92%" font-family="Arial" font-size="${Math.min(24,Number(w)/40)}" fill="#ffffff" opacity=".8">TU TEXTO AQUÍ · EDITÁ ESTA PLANTILLA</text></svg>`;const blob=new Blob([svg],{type:'image/svg+xml'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='neon-studio-plantilla-'+kind+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function askAI(text){document.getElementById('aiInput').value=text;sendAI()}
+function sendAI(){const input=document.getElementById('aiInput'),value=input.value.trim();if(!value)return;const box=document.getElementById('aiMessages');const u=document.createElement('div');u.className='message user';u.textContent=value;box.appendChild(u);input.value='';setTimeout(()=>{const b=document.createElement('div');b.className='message bot';b.textContent=getBotResponse(value);box.appendChild(b);box.scrollTop=box.scrollHeight},250)}
+
+function filterPortfolio(category,button){document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));button.classList.add("active");document.querySelectorAll(".portfolio-item").forEach(item=>item.classList.toggle("hide",!(category==="all"||item.dataset.category===category)))}
+function toggleFaq(element){const item=element.parentElement;item.classList.toggle("open");element.querySelector("span").textContent=item.classList.contains("open")?"−":"+"}
+function getSettings(){try{return JSON.parse(localStorage.getItem("neonSettings"))||{}}catch(e){return {}}}
+function saveSettings(settings){localStorage.setItem("neonSettings",JSON.stringify(settings))}
+function openSettings(){document.getElementById("settingsPanel").classList.add("active");document.getElementById("overlay").classList.add("active")}
+function closeSettings(){document.getElementById("settingsPanel").classList.remove("active");document.getElementById("overlay").classList.remove("active")}
+function changeTheme(value){const s=getSettings();s.theme=value;saveSettings(s);applyTheme(value)}
+function applyTheme(value){const light=value==="light"||(value==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches);document.body.classList.toggle("light",light)}
+function changeFont(value){const s=getSettings();s.font=value;saveSettings(s);document.body.classList.toggle("large-text",value==="large")}
+function changeMotion(value){const s=getSettings();s.motion=value;saveSettings(s);document.body.classList.toggle("reduce-motion",value==="reduced")}
+function changeLanguage(value){const s=getSettings();s.language=value;saveSettings(s);if(value==="en"){document.querySelector(".hero .tag").textContent="DIGITAL CREATIVE STUDIO";document.querySelector(".hero h1").innerHTML='Ideas that <span class="gradient">shine.</span><br>Designs that impact.';document.querySelector(".hero-buttons a:first-child").textContent="Explore services →";document.querySelector(".hero-buttons a:last-child").textContent="View portfolio"}else{document.querySelector(".hero .tag").textContent="ESTUDIO CREATIVO DIGITAL";document.querySelector(".hero h1").innerHTML='Ideas que <span class="gradient">brillan.</span><br>Diseños que impactan.';document.querySelector(".hero-buttons a:first-child").textContent="Explorar servicios →";document.querySelector(".hero-buttons a:last-child").textContent="Ver portfolio"}}
+function resetSettings(){localStorage.removeItem("neonSettings");document.getElementById("theme").value="dark";document.getElementById("language").value="es";document.getElementById("fontSize").value="normal";document.getElementById("motion").value="normal";applyTheme("dark");changeFont("normal");changeMotion("normal");changeLanguage("es")}
+function loadSettings(){const s=getSettings(),theme=s.theme||"dark",language=s.language||"es",font=s.font||"normal",motion=s.motion||"normal";document.getElementById("theme").value=theme;document.getElementById("language").value=language;document.getElementById("fontSize").value=font;document.getElementById("motion").value=motion;applyTheme(theme);changeFont(font);changeMotion(motion);changeLanguage(language)}
+loadSettings();
+renderSavedDesigns();
+goPage("home");
+if(window.matchMedia){const media=window.matchMedia("(prefers-color-scheme: light)");const updateAuto=()=>{if(getSettings().theme==="auto")applyTheme("auto")};if(media.addEventListener)media.addEventListener("change",updateAuto);else if(media.addListener)media.addListener(updateAuto)}
+const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}})},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(element=>observer.observe(element));
+function toggleChat(){goPage("ai")}
+function addMessage(text,type){const messages=document.getElementById("chatMessages"),div=document.createElement("div");div.className="message "+type;div.textContent=text;messages.appendChild(div);messages.scrollTop=messages.scrollHeight}
+function showPlanNotice(plan){
+ alert("El plan "+plan+" ya está definido, pero las suscripciones y los pagos todavía no están habilitados. Por ahora podés seguir usando la información y las opciones gratuitas de NEON STUDIO.");
+}
+function getBotResponse(message){const m=message.toLowerCase();if(m.includes("hola")||m.includes("buenas"))return"¡Hola! ¿Qué te gustaría crear con NEON STUDIO?";if(m.includes("logo")||m.includes("identidad"))return"Podemos conversar sobre logotipos, colores, tipografías e identidad visual para tu marca.";if(m.includes("web")||m.includes("página")||m.includes("pagina")||m.includes("catálogo"))return"Podés consultar por landing pages, catálogos digitales y páginas informativas adaptables a celulares.";if(m.includes("precio")||m.includes("presupuesto")||m.includes("cuánto")||m.includes("cuanto"))return"NEON STUDIO tiene un plan Free de $0 con creación de proyectos ilimitada, PRO por $4.999 ARS al mes y PREMIUM por $19.999 ARS al año. Las suscripciones pagas todavía están en preparación.";if(m.includes("redes")||m.includes("instagram")||m.includes("publicación"))return"Podemos evaluar diseños para publicaciones, historias, portadas y contenido visual para redes sociales.";if(m.includes("flyer")||m.includes("invitación")||m.includes("invitacion")||m.includes("banner"))return"Estos formatos forman parte de las propuestas de diseño gráfico. Contanos qué estilo y formato necesitás.";if(m.includes("contacto")||m.includes("contratar"))return"Entrá en NEON AI para recibir orientación sobre tu proyecto.";if(m.includes("gracias"))return"¡De nada! Gracias por consultar sobre NEON STUDIO.";return"Puedo orientarte sobre diseño gráfico, diseño web, redes sociales, identidad visual y proyectos digitales. ¿Sobre cuál querés saber más?"}
+function sendMessage(){const input=document.getElementById("chatInput"),text=input.value.trim();if(!text)return;addMessage(text,"user");input.value="";setTimeout(()=>addMessage(getBotResponse(text),"bot"),350)}
+document.addEventListener('DOMContentLoaded',()=>{loadLocalProfile();renderSavedDesigns()});
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, collection, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBJga50hu0y950H4OWLPotXi3ZvWVM4uR8",
+  authDomain: "neon-studio-9ed9f.firebaseapp.com",
+  projectId: "neon-studio-9ed9f",
+  storageBucket: "neon-studio-9ed9f.firebasestorage.app",
+  messagingSenderId: "919388991873",
+  appId: "1:919388991873:web:034bf15bed93809b5b3880",
+  measurementId: "G-ZDWRS7S4BK"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const googleProvider = new GoogleAuthProvider();
+let currentUser = null;
+const $ = id => document.getElementById(id);
+function status(message, error=false){const el=$('authStatus');if(el){el.textContent=message;el.style.color=error?'#ff8585':'var(--cyan)';}}
+function authError(error){const messages={
+ 'auth/email-already-in-use':'Ese correo ya tiene una cuenta.',
+ 'auth/invalid-email':'El correo no tiene un formato válido.',
+ 'auth/weak-password':'La contraseña debe tener al menos 6 caracteres.',
+ 'auth/invalid-credential':'El correo o la contraseña son incorrectos.',
+ 'auth/popup-closed-by-user':'Se cerró la ventana de Google antes de terminar.',
+ 'auth/unauthorized-domain':'Este dominio no está autorizado en Firebase Authentication.',
+ 'auth/network-request-failed':'No se pudo conectar. Revisá tu conexión a internet.'
+}; status(messages[error.code] || ('No se pudo completar la operación: '+error.message),true);}
+async function ensureUserProfile(user){
+ const ref=doc(db,'Users',user.uid); const snap=await getDoc(ref);
+ if(!snap.exists()){
+   await setDoc(ref,{name:user.displayName || (user.email||'Usuario').split('@')[0],email:user.email||'',plan:'FREE',createdAt:serverTimestamp()});
+ }
+}
+async function syncLocalDesigns(user){
+ const local=JSON.parse(localStorage.getItem('neonSavedDesigns')||'[]');
+ const col=collection(db,'Users',user.uid,'designs');
+ for(const design of local){
+   if(!design || design.id===undefined) continue;
+   await setDoc(doc(col,String(design.id)),{...design,ownerUid:user.uid,updatedAt:serverTimestamp()});
+ }
+ const snap=await getDocs(col); const cloud=snap.docs.map(d=>d.data()).filter(d=>d && d.ownerUid===user.uid);
+ const byId=new Map();
+ for(const d of cloud) byId.set(String(d.id),d);
+ for(const d of local) if(!byId.has(String(d.id))) byId.set(String(d.id),d);
+ const merged=[...byId.values()].sort((a,b)=>Number(b.id||0)-Number(a.id||0)).slice(0,30);
+ localStorage.setItem('neonSavedDesigns',JSON.stringify(merged));
+ if(typeof window.renderSavedDesigns==='function') window.renderSavedDesigns();
+}
+window.neonRegister=async function(){
+ const name=$('authName').value.trim(),email=$('authEmail').value.trim(),password=$('authPassword').value;
+ if(!name){status('Escribí tu nombre para crear la cuenta.',true);return;}
+ if(!email||password.length<6){status('Ingresá un correo válido y una contraseña de al menos 6 caracteres.',true);return;}
+ try{status('Creando tu cuenta…');const cred=await createUserWithEmailAndPassword(auth,email,password);await updateProfile(cred.user,{displayName:name});await ensureUserProfile(cred.user);status('Cuenta creada. Sincronizando tus diseños…');await syncLocalDesigns(cred.user);status('Cuenta creada y diseños sincronizados.');}catch(e){authError(e);}
+};
+window.neonLogin=async function(){
+ const email=$('authEmail').value.trim(),password=$('authPassword').value;
+ if(!email||!password){status('Ingresá tu correo y contraseña.',true);return;}
+ try{status('Iniciando sesión…');const cred=await signInWithEmailAndPassword(auth,email,password);await ensureUserProfile(cred.user);await syncLocalDesigns(cred.user);status('Sesión iniciada. Tus diseños están sincronizados.');}catch(e){authError(e);}
+};
+window.neonGoogleLogin=async function(){
+ try{status('Abriendo el acceso de Google…');const cred=await signInWithPopup(auth,googleProvider);await ensureUserProfile(cred.user);await syncLocalDesigns(cred.user);status('Google conectado. Tus diseños están sincronizados.');}catch(e){authError(e);}
+};
+window.neonLogout=async function(){try{await signOut(auth);status('Cerraste sesión. Tus diseños locales siguen disponibles.');}catch(e){authError(e);}};
+const originalSave=window.saveCurrentDesign;
+window.saveCurrentDesign=function(){
+ if(typeof originalSave==='function') originalSave();
+ const user=auth.currentUser;if(!user)return;
+ const items=JSON.parse(localStorage.getItem('neonSavedDesigns')||'[]');const d=items[0];if(!d)return;
+ setDoc(doc(db,'Users',user.uid,'designs',String(d.id)),{...d,ownerUid:user.uid,updatedAt:serverTimestamp()})
+  .then(()=>status('Diseño guardado en este dispositivo y sincronizado en la nube.'))
+  .catch(e=>status('Se guardó localmente, pero no se pudo sincronizar: '+e.message,true));
+};
+const originalDelete=window.deleteSavedDesign;
+window.deleteSavedDesign=async function(id){
+ if(typeof originalDelete==='function') originalDelete(id);
+ const user=auth.currentUser;if(!user)return;
+ try{const {deleteDoc}=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js');await deleteDoc(doc(db,'Users',user.uid,'designs',String(id)));status('Diseño eliminado de tu cuenta.');}
+ catch(e){status('No se pudo eliminar la copia en la nube: '+e.message,true);}
+};
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;const logout=$('logoutButton');
+ if(user){
+   const name=$('authName');if(name&&!name.value)name.value=user.displayName||'';
+   const email=$('authEmail');if(email)email.value=user.email||'';
+   if(logout)logout.style.display='block';
+   const card=document.querySelector('.profile-card');if(card){card.querySelector('b').textContent=user.displayName||'NEON STUDIO';card.querySelector('p').textContent=user.email||'Cuenta conectada';card.querySelector('.profile-avatar').textContent=((user.displayName||user.email||'N').trim()[0]||'N').toUpperCase();}
+   try{await ensureUserProfile(user);await syncLocalDesigns(user);status('Sesión activa: '+user.email+'. Diseños sincronizados.');}
+   catch(e){status('Iniciaste sesión, pero Firestore rechazó el acceso. Revisá las reglas: '+e.message,true);}
+ }else{
+   if(logout)logout.style.display='none';
+   const card=document.querySelector('.profile-card');if(card){card.querySelector('b').textContent='NEON STUDIO';card.querySelector('p').textContent='Sin sesión iniciada';card.querySelector('.profile-avatar').textContent='N';}
+   status('No hay una sesión iniciada. Podés usar NEON STUDIO localmente o iniciar sesión.');
+ }
+});
+</script>
+
+</body>
+</html>
